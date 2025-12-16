@@ -1,0 +1,17 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - cd repeat
+        - npm ci
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: repeat/build
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - repeat/node_modules/**/*
