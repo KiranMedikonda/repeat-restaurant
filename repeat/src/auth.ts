@@ -1,14 +1,19 @@
 import { signIn, confirmSignIn } from "aws-amplify/auth";
 
-export const sendOtp = async (phone: string) => {
-  return await signIn({
-    username: phone,
-    password: "kjhkjgh" // Password can be empty for CUSTOM_AUTH flow
-  });
-};
 
-export const verifyOtp = async (otp: string) => {
-  return await confirmSignIn({
-    challengeResponse: otp
+export async function sendOtp(phone: string) {
+  const user = await signIn({
+    username: phone,
+    password:'dummy' // password is not used in CUSTOM_AUTH
   });
-};
+
+  return user; // contains challenge info
+}
+
+export async function verifyOtp(code: string) {
+  const result = await confirmSignIn({
+    challengeResponse: code
+  });
+
+  return result; // user is authenticated
+}

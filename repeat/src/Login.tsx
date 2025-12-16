@@ -1,34 +1,46 @@
 import { useState } from "react";
-import axios from "axios";
+import { sendOtp, verifyOtp } from "./auth";
 
-export default function OtpLogin() {
+export default function Login() {
   const [phone, setPhone] = useState("+919642414003");
   const [otp, setOtp] = useState("");
-  const [session, setSession] = useState("");
-
-  const sendOtp = async () => {
-    const res = await axios.post("/send-otp", { phone });
-    setSession(res.data.session);
-  };
-
-  const verifyOtp = async () => {
-    const res = await axios.post("/verify-otp", {
-      phone,
-      otp,
-      session
-    });
-    console.log("Tokens:", res.data);
-  };
+  const [step, setStep] = useState<"PHONE" | "OTP">("PHONE");
 
   return (
     <div>
-      <input placeholder="Phone" onChange={e => setPhone(e.target.value)} />
-      <button onClick={sendOtp}>Send OTP</button>
-
-      {session && (
+      {step === "PHONE" && (
         <>
-          <input placeholder="OTP" onChange={e => setOtp(e.target.value)} />
-          <button onClick={verifyOtp}>Verify OTP</button>
+          <input
+            placeholder="+919XXXXXXXXX"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+          />
+          <button
+            onClick={async () => {
+              await sendOtp(phone);
+              setStep("OTP");
+            }}
+          >
+            Send OTP
+          </button>
+        </>
+      )}
+
+      {step === "OTP" && (
+        <>
+          <input
+            placeholder="Enter OTP"
+            value={otp}
+            onChange={(e) => setOtp(e.target.value)}
+          />
+          <button
+            onClick={async () => {
+              await verifyOtp(otp);
+              alert("Login successful 🎉");
+            }}
+          >
+            Verify OTP
+          </button>
         </>
       )}
     </div>
