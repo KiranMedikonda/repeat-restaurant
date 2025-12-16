@@ -1,0 +1,10 @@
+{
+  "Auth": {
+    "Cognito": {
+    "region": "us-east-1",
+      "userPoolId": "us-east-1_UGoMWqAoN",
+      "userPoolClientId": "6k13reqgina90q1ai8hh1lkp53",
+      "authenticationFlowType": "CUSTOM_AUTH"
+    }
+  }
+}
